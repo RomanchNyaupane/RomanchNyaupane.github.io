@@ -47,7 +47,7 @@ The linked list is used to keep track of free chunks. This makes allocation and 
 
 The memory handle is defined as follows:
 
-![Memory handle](/assets/2026-06-30-Implement-a-simple-memory-allocator/memory_handle.jpeg)
+![Memory handle](/assets/2026-06-30-Implement-a-simple-memory-allocator/memory_handle.jpg)
 
 ## Initialization
 
@@ -63,7 +63,7 @@ After allocation, the free list is created by writing the address of the next ch
 
 Initialization of the memory pool is visually illustrated below.
 
-![Memory pool initialization](/assets/2026-06-30-Implement-a-simple-memory-allocator/initialzation.jpeg)
+![Memory pool initialization](/assets/2026-06-30-Implement-a-simple-memory-allocator/initialzation.jpg)
 
 ![Memory pool visualization](/assets/2026-06-30-Implement-a-simple-memory-allocator/memory_pool_visualization.png)
 
@@ -71,7 +71,7 @@ After the linked list is created, all data slots are cleared before any allocati
 
 ## Allocation
 
-![Allocation](/assets/2026-06-30-Implement-a-simple-memory-allocator/allocation.jpeg)
+![Allocation](/assets/2026-06-30-Implement-a-simple-memory-allocator/allocation.jpg)
 
 Once the memory pool has been initialized, memory can be allocated by requesting a free chunk.
 
@@ -94,7 +94,7 @@ Assume chunk 0 starts at address `110` and the next chunk starts at address `114
 
 ## Freeing
 
-![Freeing](/assets/2026-06-30-Implement-a-simple-memory-allocator/freeing.jpeg)
+![Freeing](/assets/2026-06-30-Implement-a-simple-memory-allocator/freeing.jpg)
 
 Freeing is the reverse of allocation. During allocation, the free node in the memory handle is updated to the next node in the linked list. During freeing, the released chunk is inserted back at the beginning of the free list. Assume chunk 0 is being freed and chunk 2 is currently the first free chunk.
 
