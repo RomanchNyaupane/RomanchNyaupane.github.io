@@ -75,3 +75,55 @@ pre { overflow-x: auto; }
   cursor: pointer;
   color: var(--text);
 }
+
+/* Body text */
+.post-content {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* Justify prose only, not code or tables */
+.post-content p,
+.post-content li {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Wider reading column (minima's default is about 740px) */
+.wrapper {
+  max-width: 900px;
+}
+
+/* Headings */
+.post-content h2 {
+  margin-top: 2em;
+  padding-bottom: 0.2em;
+  border-bottom: 1px solid var(--border);
+}
+.post-content h3 { margin-top: 1.6em; }
+.post-content h4 { margin-top: 1.4em; }
+
+/* Spacing for lists */
+.post-content li { margin-bottom: 0.4em; }
+
+/* Inline code stands out a bit */
+code {
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+pre code { padding: 0; }
+
+/* Image captions: an italic line right under an image */
+.post-content img + em {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-top: -0.5em;
+}
+
+/* Post title and date */
+.post-title { margin-bottom: 0.2em; }
+.post-meta { margin-bottom: 1.5em; display: block; }
