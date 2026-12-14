@@ -1,0 +1,29 @@
+<script>
+(function () {
+  var root = document.documentElement, t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  root.setAttribute('data-theme', t);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.querySelector('.site-header .wrapper');
+    if (!wrap) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'theme-toggle';
+    function label() {
+      var dark = root.getAttribute('data-theme') === 'dark';
+      b.textContent = dark ? '☀️' : '🌙';
+      b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    label();
+    b.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    });
+    wrap.appendChild(b);
+  });
+})();
+</script>

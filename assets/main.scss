@@ -1,0 +1,77 @@
+---
+---
+@import "minima";
+
+:root {
+  --bg: #ffffff;
+  --text: #111111;
+  --muted: #828282;
+  --link: #2a7ae2;
+  --link-visited: #1756a9;
+  --border: #e8e8e8;
+  --code-bg: #eeeeff;
+  --header-top: #424242;
+  --img-bg: transparent;
+}
+
+:root[data-theme="dark"] {
+  --bg: #16181d;
+  --text: #e2e4e8;
+  --muted: #9aa0a6;
+  --link: #6cb0ff;
+  --link-visited: #a995e8;
+  --border: #2f3338;
+  --code-bg: #1f2329;
+  --header-top: #6b7280;
+  --img-bg: #ffffff;
+}
+
+body { background: var(--bg); color: var(--text); }
+a { color: var(--link); }
+a:visited { color: var(--link-visited); }
+
+.site-header { border-top-color: var(--header-top); border-bottom-color: var(--border); }
+.site-title, .site-title:visited { color: var(--text); }
+.post-meta { color: var(--muted); }
+blockquote { color: var(--muted); border-left-color: var(--border); }
+hr { border-color: var(--border); }
+
+pre, code, .highlight { background: var(--code-bg); border-color: var(--border); }
+.highlight { color: var(--text); }
+
+table, th, td { border-color: var(--border); }
+th { background: var(--code-bg); }
+tr:nth-child(even) { background: var(--code-bg); }
+
+/* Keep wide content inside the page */
+.post-content img { max-width: 100%; height: auto; display: block; margin: 1em auto; }
+.post-content table { display: block; overflow-x: auto; }
+pre { overflow-x: auto; }
+
+/* Diagrams with transparent backgrounds and dark lines need a light backing in dark mode */
+.post-content img { background: var(--img-bg); border-radius: 4px; }
+
+/* Syntax highlighting colours that are unreadable on dark */
+:root[data-theme="dark"] .highlight {
+  .c, .cm, .c1, .cs { color: #8b949e; }
+  .k, .kd, .kn, .kp, .kr, .kt, .o, .ow { color: #ff7b72; }
+  .s, .s1, .s2, .sb, .sc { color: #a5d6ff; }
+  .m, .mi, .mh, .mf { color: #79c0ff; }
+  .nf, .nc { color: #d2a8ff; }
+  .nb, .no, .nv { color: #79c0ff; }
+  .cp { color: #ffa657; }
+  .err { color: #ffa198; background: transparent; }
+}
+
+.theme-toggle {
+  float: right;
+  margin-top: 12px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  cursor: pointer;
+  color: var(--text);
+}
