@@ -5,7 +5,7 @@ date: 2026-10-10
 description: "STM32WB55xxx"
 ---
 
-In [this post](https://capng1.substack.com/p/low-power-modes-in-stm32), I went through the low power modes of the STM32WB55. This post is the follow-up, and it covers the part that confused me the most: how the two cores agree on entering Stop mode.
+In [this post](https://romanchnyaupane.github.io/2026/10/10/stm32wb55-stop-mode-with-second-core.html), I went through the low power modes of the STM32WB55. This post is the follow-up, and it covers the part that confused me the most: how the two cores agree on entering Stop mode.
 
 The STM32WB55 has two cores. The Cortex-M4 (CPU1) runs your application. The Cortex-M0+ (CPU2) runs the radio firmware, which only ST provides. The two talk through IPCC and share a single system clock. Each core handles its own low power mode, but entering Stop touches clock registers that both cores can reach. If they do it at the same moment, they can step on each other. ST’s answer is a pair of hardware semaphores, Sem3 and Sem4, and a fairly specific algorithm that CPU1 follows.
 
