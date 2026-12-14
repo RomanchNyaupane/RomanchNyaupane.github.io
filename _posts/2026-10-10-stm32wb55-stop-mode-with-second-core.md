@@ -64,7 +64,6 @@ Since CPU2 is more autonomous and handles its own power management, we can only 
 STOP mode configuration for both CPUs is done using hardware semaphores. Specifically, SEM3 (for RCC) and SEM4 (for STOP mode) semaphores are required for negotiating stop modes between two CPUs.
 
 ![Hardware Semaphores](/assets/2026-10-10-stm32wb55-stop-mode-with-second-core/hardware_semaphores_wb55.png)
-)
 
 #### **Semaphore 3**
 
