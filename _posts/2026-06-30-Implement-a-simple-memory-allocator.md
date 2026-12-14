@@ -63,7 +63,7 @@ After allocation, the free list is created by writing the address of the next ch
 
 Initialization of the memory pool is visually illustrated below.
 
-![Memory pool initialization](/assets/2026-06-30-Implement-a-simple-memory-allocator/initialzation.jpg)
+![Memory pool initialization](/assets/2026-06-30-Implement-a-simple-memory-allocator/initialization.jpg)
 
 ![Memory pool visualization](/assets/2026-06-30-Implement-a-simple-memory-allocator/memory_pool_visualization.png)
 
