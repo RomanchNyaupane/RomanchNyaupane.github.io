@@ -21,9 +21,9 @@ Any clock source may be configured for CPU2. CPU2 can execute its startup sequen
 
 Despite the 32 MHz requirement, the low power modes can lower the clock frequency or disable the clocks completely.
 
-![](https://substackcdn.com/image/fetch/$s_!OT5h!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb2361989-8573-4b0c-8446-9caf2c4e65d3_941x787.png)
+![CPU2 clock tree](/assets/2026-10-10-stm32wb55-stop-mode-with-second-core/cock_tree.png)
 
-![](https://substackcdn.com/image/fetch/$s_!J_rD!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F084e849a-902b-4d30-8940-e851b979932a_782x736.png)
+![Radio system block diagram](/assets/2026-10-10-stm32wb55-stop-mode-with-second-core/radio_subsystem.png)
 
 Each CPU subsystem on the STM32WB has its own low power management and each one only takes care of its own low power mode ([ST community thread](https://community.st.com/stm32-mcus-wireless-35/how-to-enter-sleep-stop-mode-on-stm32wb-device-62526)). Once CPU2 is started, CPU1 has nothing to do to control CPU2’s low power mode. So we should imagine each CPU operating independently and going to low power mode on its own. A core should not switch the system clock to HSI while the other core is running, because CPU2 needs a 32 MHz clock.
 
@@ -63,7 +63,8 @@ Since CPU2 is more autonomous and handles its own power management, we can only 
 
 STOP mode configuration for both CPUs is done using hardware semaphores. Specifically, SEM3 (for RCC) and SEM4 (for STOP mode) semaphores are required for negotiating stop modes between two CPUs.
 
-![](https://substackcdn.com/image/fetch/$s_!NFjS!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc1839d92-61c5-495b-abd0-327c5bb6839a_1083x677.png)
+![Hardware Semaphores](/assets/2026-10-10-stm32wb55-stop-mode-with-second-core/hardware_semaphores_wb55.png)
+)
 
 #### **Semaphore 3**
 
@@ -95,7 +96,8 @@ Each CPU releases the Sem4 it took when it exits stop mode.
 
 Before discussing the algorithms to enter and exit stop modes, it should be clear that the execution at both CPUs and its path, can be altered at any instant due to interrupts. So a stop mode exit can happen at any point in the flow chart below but each step accounts for this possibility. A CPU being in stop mode can mean that it is in the middle of stop mode or just about to exit it.
 
-![](https://substackcdn.com/image/fetch/$s_!2OEi!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F691b4926-744c-4347-af4e-dbbc0107be71_870x792.png)
+![Stop mode entry algorithm](/assets/2026-10-10-stm32wb55-stop-mode-with-second-core/stop_mode_entry_algorithm.png)
+
 
 The stop mode implementation is described by the flow chart above. This algorithm is from CPU1’s perspective and it provides very little description of what CPU2 does on its side. Stop mode is entered from a critical section where maskable interrupts are disabled. It should be noted that the algorithm above revolves around deciding whether switching on HSI is feasible. This is described [here](https://community.st.com/stm32-mcus-wireless-35/how-to-enter-sleep-stop-mode-on-stm32wb-device-62526).
 
@@ -115,7 +117,8 @@ CPU2 may need to wake up after CPU1 polls Sem3 and before it polls Sem4 (or even
 
 #### **Algorithm to exit stop mode**
 
-![](https://substackcdn.com/image/fetch/$s_!xs3U!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F49ba5f74-cadc-4cfd-8e2f-3867b62d71da_813x664.png)
+![Stop mode exit algorithm](/assets/2026-10-10-stm32wb55-stop-mode-with-second-core/stop_mode_exit_algorithm.png)
+
 
 Just like entry, exiting stop mode also happens inside a critical section. At entry, Sem4 is taken by the CPU that entered stop mode first, and exiting requires releasing it. If CPU1 took Sem4 at its stop mode entry, it releases it as the first step of exiting.
 
