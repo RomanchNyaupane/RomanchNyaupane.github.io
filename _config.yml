@@ -3,3 +3,4 @@ title: Romanch
 description: Notes on embedded systems and STM32
 markdown: kramdown
 highlighter: rouge
+permalink: /:title/
