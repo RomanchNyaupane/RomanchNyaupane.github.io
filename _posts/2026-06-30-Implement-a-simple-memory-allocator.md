@@ -108,4 +108,3 @@ Assume chunk 0 is requested to be freed and chunk 2 is the latest free region. F
 Chunk 0 is now the first free chunk, and its node points to the chunk that was previously at the head of the free list.
 
 This is the main reason for using a linked list. A freed chunk can be inserted into the free list in constant time without searching for its position.
-'''
